@@ -1,12 +1,14 @@
 # 研究ノート | Research notes
 
-製作者 **Shoichi Yamaguchi** · [公開サイト](https://sho1-y.github.io/research-notes/) · [更新履歴](https://github.com/Sho1-Y/research-notes/commits/main/)
+製作者 **Shoichi Yamaguchi（山口晶一）** · [公開サイト](https://sho1-y.github.io/research-notes/) · [更新履歴](https://github.com/Sho1-Y/research-notes/commits/main/)
+
+この研究に関するお問い合わせは、専用のGitHub Issuesにお寄せください。 [お問い合わせ / Contact](https://github.com/Sho1-Y/research-notes/issues)（公開）
 
 生成AI（ChatGPT）を利用した未査読の研究草稿です。結果・新規性の独立検証は未完了です。AI-assisted drafts, not peer reviewed.
 
 ## 初回公開分（2026-12-23）
 
-プレプリントの単体PDFは著者・公開日・AI利用声明を加えた v1.1 です。本文と再現用ZIPは初版のままです。
+プレプリントの単体PDFは著者の日英表記・問い合わせ先・公開日・AI利用声明を加えた v1.2 です。本文と再現用ZIPは初版のままです。
 
 ## プレプリント / Preprints
 
