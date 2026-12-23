@@ -1,0 +1,27 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究ノート | Sho1-Y</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,960px);color:#172d39;background:#faf9f4;font:16px/1.8 system-ui,sans-serif}nav,footer,.bar,article{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:22px 0;font:14px monospace;border-bottom:1px solid #aab6b4}a{color:#00675e;text-underline-offset:4px}header{padding:68px 0 42px;position:relative}svg{position:absolute;width:30%;right:0;top:56px;color:#00776b}small,b{color:#00675e;letter-spacing:.1em}h1{font:600 clamp(38px,7vw,72px)/1.3 serif;letter-spacing:.06em;margin:12px 0}header p{max-width:62%}h2{font-size:21px}input{font:inherit;background:transparent;color:inherit;border:1px solid #859c99;border-radius:5px;padding:6px 12px;width:min(100%,280px)}article{border-top:1px solid #bec9c5;padding:18px 0;overflow-wrap:anywhere}article a{max-width:100%}aside{padding:26px;background:#e8efeb;margin:36px 0}footer{border-top:1px solid #aab6b4;border-bottom:0}#empty{padding:32px 0;border-top:1px solid #aab6b4} [hidden]{display:none}@media(max-width:640px){svg{display:none}header p{max-width:none}header{padding:32px 0}.bar{gap:0;margin-bottom:18px}}
+</style>
+<nav><strong>Sho1-Y / Research</strong><a href="https://github.com/Sho1-Y/research-notes">GitHub ↗</a></nav>
+<header><small>MATHEMATICS &amp; PHYSICS</small><h1>研究ノート</h1>
+<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" aria-hidden="true">{% for i in (0..17) %}<ellipse cx="130" cy="100" rx="96" ry="42" transform="rotate({{ i | times: 10 }} 130 100)"/>{% endfor %}</svg>
+<p>数学と物理の研究過程を、プレプリントや計算データ、再現用コードとともに記録します。</p></header>
+<main><div class="bar"><h2>公開資料</h2><input type="search" aria-label="資料を検索" placeholder="研究名・ファイル名で検索"></div>
+{% assign files = site.static_files | sort: 'path' | reverse %}
+{% assign types = '.pdf,.zip,.csv,.py,.lean,.ipynb,.tex,.txt,.jl' | split: ',' %}
+{% for file in files %}{% assign ext = file.extname | downcase %}{% if types contains ext %}
+<article><a href="{{ file.path | relative_url | escape }}">{{ file.path | remove_first: '/' | escape }}</a><small>{{ ext | remove_first: '.' | upcase }}</small></article>
+{% endif %}{% endfor %}
+<p id="empty" role="status">現在、公開資料はありません。</p>
+<aside><b>資料を読む方へ</b><br>査読済みと明記したものを除き、資料は未査読です。AIを利用した草稿や検証途中の計算を含む場合があります。引用の際は版と更新履歴をご確認ください。</aside></main>
+<footer><a href="https://github.com/Sho1-Y/research-notes/commits/main/">更新履歴</a><a href="https://github.com/Sho1-Y/research-notes/issues">誤りの報告・質問 ↗</a></footer>
+<script>
+const items=[...document.querySelectorAll('article')], empty=document.querySelector('#empty'), input=document.querySelector('input');
+function filter(){for(const row of items)row.hidden=!row.textContent.toLowerCase().includes(input.value.trim().toLowerCase());empty.hidden=items.some(row=>!row.hidden);if(items.length)empty.textContent='一致する資料がありません。'}
+input.oninput=filter;filter();
+</script></html>
